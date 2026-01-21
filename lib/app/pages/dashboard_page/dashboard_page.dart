@@ -1,14 +1,16 @@
 import "package:auto_route/annotations.dart";
+import "package:bandobast_providers/app/common_widgets/app_logo.dart";
 import "package:bandobast_providers/app/pages/dashboard_page/widget/dashboard_side_bar.dart";
 import "package:bandobast_providers/app/themes/app_colors.dart";
 import "package:bandobast_providers/app/themes/app_styles.dart";
+import "package:bandobast_providers/app/utils/dimensions.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../injectable/injectable.dart";
 import "../../common_widgets/app_scaffold.dart";
 import "../login_page/cubit/auth_cubit.dart";
-import "widget/dashboard_page_body.dart" show DashboardPageBody;
+import "widget/dashboard_page_body.dart";
 
 @RoutePage()
 class DashboardPage extends StatelessWidget {
@@ -18,7 +20,7 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) => AppScaffold(
         canGoBack: false,
         showAppBar: true,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.roseWhite,
         drawer: const DashboardDrawer(),
         leadingIcon: Builder(
           builder: (context) => InkWell(
@@ -28,14 +30,25 @@ class DashboardPage extends StatelessWidget {
             child: const Icon(Icons.menu, color: Colors.black),
           ),
         ),
-        title: Text(
-          "Bandobast",
-          textAlign: TextAlign.center,
-          style: AppStyles.headLineSmallBold.copyWith(
-            color: AppColors.seaGreen,
-            fontWeight: FontWeight.w900,
+        actions: [
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: radius6,
+                backgroundColor: AppColors.seaGreen,
+              ),
+              const SizedBox(
+                width: width4,
+              ),
+              Text(
+                "Online",
+                style: AppStyles.bodyMediumBold
+                    .copyWith(color: AppColors.seaGreen),
+              )
+            ],
           ),
-        ),
+        ],
+        title: const AppLogo(),
         body: MultiBlocProvider(
           providers: [
             BlocProvider(create: (_) => getIt<AuthCubit>()),

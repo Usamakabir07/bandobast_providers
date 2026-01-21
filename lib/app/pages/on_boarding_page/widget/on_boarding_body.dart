@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:bandobast_providers/app/common_widgets/app_elevated_button.dart';
+import 'package:bandobast_providers/app/common_widgets/app_logo.dart';
 import 'package:bandobast_providers/app/common_widgets/app_outlined_button.dart';
 import 'package:bandobast_providers/app/router/app_router.dart';
 import 'package:bandobast_providers/app/themes/app_colors.dart';
@@ -56,14 +57,8 @@ class OnboardingBody extends HookWidget {
     return SafeArea(
       child: Column(
         children: [
-          Text(
-            "Bandobast",
-            textAlign: TextAlign.center,
-            style: AppStyles.headLineSmallBold.copyWith(
-              color: AppColors.seaGreen,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
+          const SizedBox(height: height30),
+          const AppLogo(),
           const SizedBox(height: height10),
           Expanded(
             child: PageView.builder(

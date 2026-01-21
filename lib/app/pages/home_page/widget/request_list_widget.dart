@@ -11,47 +11,18 @@ class RequestListWidget extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: MediaQuery.of(context).size.height,
-      width: MediaQuery.of(context).size.width,
-      padding: const EdgeInsets.all(padding10),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: double06),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 8,
-              itemBuilder: (context, index) {
-                return _buildRequestCard(index: index);
-              },
-            ),
-          ),
-          GestureDetector(
-            onTap: () => showRequests.value = false,
-            child: Card(
-              elevation: elevation8,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius100)),
-              child: const CircleAvatar(
-                radius: radius26,
-                backgroundColor: AppColors.redWine,
-                child: Icon(Icons.close),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: 3,
+      itemBuilder: (context, index) {
+        return _buildRequestCard(index: index);
+      },
     );
   }
 
   Widget _buildRequestCard({required int index}) {
     return Card(
-      elevation: elevation4,
+      elevation: elevation1,
       // color: AppColors.iceberg,
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -130,19 +101,7 @@ class RequestListWidget extends HookWidget {
                 ],
               ),
             ),
-            Row(
-              children: [
-                Expanded(
-                    child: AppElevatedButton(
-                  text: 'Decline',
-                  color: AppColors.boulder.withValues(alpha: double06),
-                )),
-                const SizedBox(
-                  width: width10,
-                ),
-                const Expanded(child: AppElevatedButton(text: 'Accept')),
-              ],
-            ),
+            AppElevatedButton(onPressed: () {}, text: 'Review Offer'),
           ],
         ),
       ),

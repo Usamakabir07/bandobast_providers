@@ -1,3 +1,4 @@
+import 'package:bandobast_providers/app/common_widgets/app_logo.dart';
 import 'package:bandobast_providers/app/themes/app_colors.dart';
 import 'package:bandobast_providers/app/themes/app_styles.dart';
 import 'package:bandobast_providers/app/utils/dimensions.dart';
@@ -13,19 +14,7 @@ class DashboardDrawer extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Bandobast",
-                  textAlign: TextAlign.center,
-                  style: AppStyles.headLineSmallBold.copyWith(
-                    color: AppColors.seaGreen,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
-            ),
+            const AppLogo(),
             const SizedBox(
               height: height30,
             ),

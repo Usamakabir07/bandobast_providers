@@ -65,7 +65,8 @@ class AppColors {
   static const alabaster = Color(0xFFFAFAFF);
   static const regentGray = Color(0xFF8D919C);
   static const valencia = Color(0xFFD5433B);
-  static const roseWhite = Color(0xFFFFF8F7);
+  static const roseWhite = Color(0xFFF5F4F0);
+  // static const roseWhite = Color(0xFFFFF8F7);
   static const jungleGreen = Color(0xFF31A37C);
   static const silverTree = Color(0xFF52BE95);
   static const mediumAquamarine = Color(0xFF6FDAAF);

@@ -49,7 +49,7 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
         floatingActionButtonLocation: floatingActionButtonLocation,
         extendBodyBehindAppBar: extendBodyBehindAppBar,
-        backgroundColor: backgroundColor ?? AppColors.white,
+        backgroundColor: backgroundColor,
         resizeToAvoidBottomInset: avoidKeyboardMovingScaffold,
         appBar: showAppBar
             ? AppBar(
@@ -60,8 +60,7 @@ class AppScaffold extends StatelessWidget {
                 centerTitle: true,
                 titleTextStyle:
                     AppStyles.titleLargeBold.copyWith(color: AppColors.gravel),
-                backgroundColor: backgroundColor ?? AppColors.white,
-                elevation: elevation0,
+                elevation: elevation8,
                 leading: leadingIcon ??
                     (canGoBack
                         ? Padding(
@@ -83,7 +82,7 @@ class AppScaffold extends StatelessWidget {
                 actionsPadding: const EdgeInsets.only(right: padding12),
               )
             : null,
-            drawer: drawer,
+        drawer: drawer,
         body: SafeArea(child: body),
         floatingActionButton: floatingActionButton,
       );
